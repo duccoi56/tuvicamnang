@@ -1,0 +1,26 @@
+{
+  "name": "Cẩm Nang Tổng Hợp Chuyên Sâu Tử Vi (49 Tuyển Tập)",
+  "short_name": "Tử Vi Cẩm Nang",
+  "description": "Cẩm nang tra cứu và thực hành Tử Vi Đẩu Số chuẩn hóa từ 49 tuyển tập PDF, Tứ Hóa, 12 Cung, Ma trận Đắc/Hãm, 3 Vòng sao và Phòng Lab 0→1.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#8C2D3D",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
