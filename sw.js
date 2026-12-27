@@ -1,5 +1,5 @@
 // Service Worker — Tự động xóa cache cũ khi có phiên bản mới
-const APP_VERSION = '2026.12.25.1';
+const APP_VERSION = '2026.12.27.13';
 const CACHE_NAME = 'tu-vi-cam-nang-' + APP_VERSION;
 const CORE_ASSETS = [
   './',
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (event) => {
 
   // Stale-While-Revalidate cho icon, manifest & tài nguyên tĩnh
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
