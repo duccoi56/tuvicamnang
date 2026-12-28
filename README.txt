@@ -1,3 +1,113 @@
+=== PHÁT HÀNH v2026.12.28.9 (Bản vá QA toàn diện cho Gói A + B + C) ===
+1. [P1] Sửa ưu tiên phím Escape khi mở Popover Aa trong khung đọc: Bấm Escape giờ đóng Popover Aa trước thay vì đóng nhầm bài viết hoặc thoát Focus Mode.
+2. [P2] Đồng bộ khôi phục dữ liệu sao lưu JSON cho % cuộn đọc (scrollPct) và chế độ hiển thị lớp sao Cơ bản/Chuyên sâu (chartStarDensity).
+3. [P2] Đặt lại mốc cuộn (lastSheetScrollTop) mỗi khi chuyển Bài trước / Bài tiếp theo để tính năng tự động thu gọn thanh đọc hoạt động chính xác ngay từ nhịp cuộn đầu tiên.
+4. [P2] Bổ sung nền Sepia chuẩn (#FAF4E6) cho chế độ Đọc tập trung (Focus Mode) và căn lại vị trí + giới hạn chiều cao cuộn cho Popover Aa trên màn hình nhỏ.
+5. [P2] Mở rộng liên kết 100% tên sao trên Lá số 12 cung (thêm Lộc Tồn, Thái Tuế, Tuần, Triệt trỏ thẳng vào Từ điển chuyên sâu) và hỗ trợ mở bằng phím Enter/Space.
+
+=== PHÁT HÀNH v2026.12.28.8 (Gói C — Sử dụng Thông minh & Cảm hứng mỗi ngày) ===
+1. Thanh "Đọc tiếp bài đang dở" 1 chạm trên Trang chủ: Tự động lưu tỷ lệ % đã cuộn cho từng bài đọc và hiển thị thanh tiến độ kèm nút mở lại đúng vị trí đang đọc dở.
+2. Thẻ "Chính tinh / Cách cục Hôm nay" xoay vòng mỗi ngày hoàn toàn Offline: Tự động chọn luân phiên trong 46 Chính tinh & Cách cục kèm ảnh minh họa 2K, con dấu Ngũ hành/Cát–Hung và nút "Đổi gợi ý ↻" để khám phá thêm bất cứ lúc nào.
+3. Chuyển đổi lớp sao Cơ bản / Chuyên sâu & Chạm trực tiếp tên sao trên Lá số 12 cung: Cho phép ẩn bớt phụ tinh khi cần đọc nhanh khung Chính tinh–Tứ Hóa–Tuần Triệt, đồng thời chạm trực tiếp vào tên sao ngay trong ô cung để mở bài phân tích chuyên sâu.
+
+=== PHÁT HÀNH v2026.12.28.7 (Gói B — Trải nghiệm Đọc chuẩn Apple Books) ===
+1. Thanh công cụ đọc tinh gọn 4 nút cốt lõi (Aa · Tìm · Nghe · Tập trung): Gom toàn bộ tùy chỉnh cỡ chữ (A−/A+), phông Sans/Serif, nền đọc (Sáng/Sepia/Ấm/Tối), giãn dòng, độ rộng cột, Thẻ sao và Đọc gọn vào Popover Aa nổi ngay trong khung đọc.
+2. Tự động thu gọn thanh phụ khi cuộn đọc: Khi cuộn xuống đọc sâu, thanh công cụ phụ, mục lục nhanh và chân trang tự thu gọn nhẹ nhàng để mở rộng tối đa không gian chữ; cuộn nhẹ lên trên hoặc chạm cuối bài sẽ hiện lại tức thì.
+3. Chữ cái đầu dòng Lora Drop Cap: Áp dụng chữ hoa đầu đoạn phong cách sách in cho đoạn mở đầu của 8 Mảng Trọng Tâm và 14 Chính tinh.
+4. Khối tri thức viền trái 3px phân mã màu ngữ nghĩa: Tách bạch rõ Bản chất (vàng kim) · Cát cách/Ưa (xanh ngọc) · Bẫy/Hung cách (đỏ son) · Cứu giải/Liên đới (xanh dương) xuyên suốt các bài phân tích.
+5. Thẻ chuyển Bài trước / Bài tiếp theo kèm ảnh minh họa 2K ở cuối bài đọc: Giúp chuyển mạch liền mạch giữa các chương, sao, cung và cách cục như sách điện tử.
+
+=== PHÁT HÀNH v2026.12.28.6 (Gói A — Mỹ thuật Ấn phẩm & Thẻ Sưu tầm) ===
+1. Vân giấy mỹ thuật (Paper Grain): Lớp nhiễu hạt giấy SVG siêu mịn trên giao diện Sáng & Sepia tạo cảm giác đọc sách in cao cấp (không ảnh hưởng thao tác chạm).
+2. Hoa văn góc mạ vàng Đông Phương (Gold Filigree): Khung viền góc cổ điển trên thẻ Hero Trang chủ, ô Thiên Bàn giữa Lá số 12 cung và mặt trước Flashcard.
+3. Thẻ Sưu tầm 3:4 Full-Bleed cho 14 Chính tinh & 12 Phụ tinh: Hiển thị tràn viền tỷ lệ 3:4 với lớp phủ mực chuyển sắc, con dấu triện Ngũ hành (Kim/Mộc/Thủy/Hỏa/Thổ) và viền phát sáng theo bản mệnh khi di chuột.
+4. Phân tầng màu 4 lớp & Ấn Tuần–Triệt trên Lá số 12 cung: Tách biệt rõ Chính tinh · Cát tinh/Lộc–Quyền–Khoa · Sát tinh/Hóa Kỵ · Phụ tinh kèm thanh chú giải và khung triện đỏ cho Tuần – Triệt ngay trong từng ô cung.
+5. Lật thẻ 3D mượt mà cho 100 Flashcard: Hiệu ứng xoay 3D thực (rotateY 180deg) giữ nguyên DOM không giật khung, hỗ trợ bàn phím (Enter/Space) và tự động chuyển đổi nhẹ nhàng khi bật Giảm chuyển động.
+
+PHIÊN BẢN 2026.12.28.5 — KIỂM TOÁN SÂU & VÁ TRỌN BỘ 10 LỖI QA (P1 / P2 / P3)
+================================================================================
+- [P1] Hợp nhất thứ tự đóng bằng phím Escape: đóng bảng Phím tắt (?) không còn đóng nhầm trang đọc bài bên dưới.
+- [P1] Kích hoạt đầy đủ phím tắt Ctrl+K / ⌘+K mở Tìm kiếm toàn ứng dụng (song song với phím /) khớp hoàn toàn với bảng Phím tắt.
+- [P1] Bảo toàn vùng văn bản bôi đen (selectionchange + mousedown) khi bấm "✦ Lưu đoạn đang bôi đen" trên cả desktop và di động.
+- [P2] Tự động xóa lớp Vận hạn Động cũ (chartLabTiming) khi đẩy lá số mới từ Máy tra Khởi lá số hoặc 12 Thế đứng Tử Vi lên Bàn đồ 12 Cung.
+- [P2] Xóa dòng thông báo quy đổi Dương lịch cũ khi người dùng chỉnh tay Can/Chi/Tháng/Ngày Âm lịch.
+- [P2] Cập nhật Trích dẫn hay tại chỗ ngay trong bài đọc (không chạy lại hiệu ứng mở trang hay nhảy vị trí cuộn) và đồng bộ tức thời thẻ Thống kê 4 Trụ cột khi sửa ghi chú, trích dẫn, trắc nghiệm hay flashcard.
+- [P2] Bổ sung thống kê số Trích dẫn hay trong thông báo khôi phục JSON và bổ sung nền đồng bộ cho #gallery-panel & #shortcuts-panel ở chế độ Đọc đêm (warm-dim) và Giấy Dó (sepia).
+- [P3] Đồng bộ chuỗi phiên bản ?v=2026.12.28.5 cho manifest và bộ icon trong index.html.
+
+--------------------------------------------------------------------------------
+PHIÊN BẢN 2026.12.28.4 — HOÀN TẤT GIAI ĐOẠN 4 (SO SÁNH 2 LÁ SỐ, LƯU TRÍCH DẪN HAY & THỐNG KÊ HỌC TẬP)
+================================================================================
+1. PHÒNG ĐỐI CHIẾU SONG MỆNH — SO SÁNH 2 LÁ SỐ (TAB MỚI TRONG PHÒNG LAB):
+   - Chọn 2 hồ sơ bất kỳ từ danh sách Lá số cá nhân đã lưu để đối chiếu trực tiếp: Quan hệ Ngũ hành 60 Nạp Âm (Sinh/Khắc/Bình hòa), 5 Cục, Chiều Đại Hạn, Chính tinh Mệnh (kèm độ sáng), tương hợp Địa Chi (Tam hợp / Nhị hợp / Lục Xung) và Giao thoa Phi hóa Tứ Hóa chéo (Hóa Lộc / Hóa Kỵ của A rơi vào cung nào của B và ngược lại).
+
+2. LƯU TRÍCH DẪN HAY (PASSAGE HIGHLIGHTER) XUYÊN SUỐT:
+   - Bôi đen bất kỳ đoạn văn tâm đắc nào trong trang đọc chi tiết rồi bấm "✦ Lưu đoạn đang bôi đen" để lưu lại kèm nguồn bài, quản lý tập trung trong Cài đặt và đồng bộ đầy đủ qua tệp JSON.
+
+3. BẢNG THỐNG KÊ TIẾN ĐỘ HỌC TẬP 4 TRỤ CỘT TRÊN TRANG TỔNG QUAN:
+   - Theo dõi trực quan tỷ lệ hoàn thành Mảng & Chính tinh, 49 Tập PDF, 100 Thuật ngữ Flashcard, 26 Câu Trắc nghiệm (kèm độ chính xác %) cùng tổng số Ghi chú, Trích dẫn hay và Lá số cá nhân.
+
+4. BẢNG PHÍM TẮT HỌC NHANH (PHÍM ?):
+   - Nhấn phím ? ở bất kỳ đâu trên máy tính để mở nhanh bảng phím tắt toàn ứng dụng.
+
+--------------------------------------------------------------------------------
+PHIÊN BẢN 2026.12.28.3 — HOÀN TẤT GIAI ĐOẠN 3 (KIẾN TRÚC MODULE, VIEW TRANSITIONS & PHÓNG TO BÀN ĐỒ)
+================================================================================
+1. TÁI CẤU TRÚC KIẾN TRÚC MODULE (GIẢM ~90% DUNG LƯỢNG index.html):
+   - Tách toàn bộ CSS ra tệp ./styles.css độc lập và toàn bộ mã lõi ứng dụng ra tệp ./app.js độc lập (nạp không chặn với thuộc tính defer cùng data.js và lucide.min.js).
+   - index.html rút gọn từ ~573 KB xuống còn ~64 KB giúp tải trang theo chiến lược Network-First nhanh hơn rõ rệt và cho phép trình duyệt cache độc lập từng tầng (HTML / CSS / JS / Dữ liệu).
+   - Cập nhật CORE_ASSETS trong sw.js để pre-cache đầy đủ styles.css và app.js cho chế độ ngoại tuyến.
+
+2. CHUYỂN CẢNH MƯỢT BẰNG VIEW TRANSITIONS API:
+   - Tích hợp document.startViewTransition() khi chuyển giữa 5 tab chính (180ms cubic-bezier), tự động tắt chuyển động khi thiết bị bật prefers-reduced-motion và fallback an toàn trên mọi trình duyệt.
+
+3. CHẾ ĐỘ PHÓNG TO BÀN ĐỒ 12 CUNG ĐỦ CHỮ TRÊN DI ĐỘNG:
+   - Bổ sung nút "Phóng to đủ chữ / Thu gọn bàn đồ" ngay trên thanh chế độ Bàn đồ 12 Cung giúp mở rộng lưới 12 cung (cuộn ngang mượt trên màn hình nhỏ) để xem đầy đủ tên Chính tinh, độ sáng, Tứ Hóa và Vận hạn Động mà không bị cắt chữ.
+
+--------------------------------------------------------------------------------
+PHIÊN BẢN 2026.12.28.2 — NÂNG CẤP TRẢI NGHIỆM THỊ GIÁC, TRẢI NGHIỆM ĐỌC & HIỆU NĂNG (GIAI ĐOẠN 1 + 2)
+================================================================================
+1. HIỆU NĂNG & ĐỘ MƯỢT 60FPS:
+   - Loại bỏ toàn bộ lớp CSS transition-all trên hơn 100 thành phần, thay bằng transition-colors / transition-transform chạy tối ưu GPU.
+   - Bổ sung content-visibility: auto (.cv-auto) cho các danh sách thẻ dài và preload ảnh bìa Hero (fetchpriority="high").
+   - Tự động tải trước lúc rảnh (Idle Prefetch) ảnh 2K của bài kế tiếp khi mở trang đọc chi tiết.
+
+2. TRẢI NGHIỆM THỊ GIÁC & TIẾP CẬN (VISUAL & A11Y):
+   - Bổ sung chủ đề thứ 4 "Giấy Dó Cổ" (Sepia ban ngày: nền #F3EBD8, chữ nâu mực #2C221B chống chói).
+   - Vá lỗi khôi phục JSON bị mất chế độ Đọc đêm (warm-dim); đồng bộ chu kỳ 4 giao diện (Sáng → Giấy Dó → Đọc đêm → Tối).
+   - Bổ sung quy tắc @media (prefers-reduced-motion: reduce) và vòng focus bàn phím rõ nét (focus-visible).
+
+3. TRẢI NGHIỆM ĐỌC CHUYÊN SÂU (DEEP READING UX):
+   - Ước lượng thời gian đọc (~X phút đọc) và Mục lục nhảy nhanh tự động (In-Sheet TOC) ngay trên đầu bài chi tiết.
+   - Thanh Tìm kiếm & Tô sáng từ khóa ngay trong bài đang đọc (nhảy Trước/Sau, hỗ trợ Enter/Esc).
+   - Bộ điều khiển Giãn dòng (Gọn / Chuẩn / Thoáng) và Độ rộng cột đọc (Tập trung 68ch / Toàn khung), lưu trữ lâu dài & sao lưu JSON.
+   - Tích hợp Nghe đọc bằng giọng tiếng Việt (Web Speech API TTS) kèm chuyển tốc độ 0.9x / 1.0x / 1.25x.
+
+--------------------------------------------------------------------------------
+PHIÊN BẢN 2026.12.28.1 — TRIỂN KHAI LỘ TRÌNH NÂNG CẤP TOÀN DIỆN (GÓI 4 THỰC CHIẾN & HỌC TẬP)
+================================================================================
+1. GÓI 4A — BỘ CHUYỂN ĐỔI DƯƠNG LỊCH → ÂM LỊCH CHUẨN THIÊN VĂN (1900–2100, GMT+7):
+   - Tích hợp thuật toán lịch Âm Việt Nam (Hồ Ngọc Đức) ngay trong Phòng Lab (tab Máy tra Khởi lá số).
+   - Chọn ngày Dương lịch để tự động quy đổi Can Chi năm, Tháng Âm (nhận diện tháng nhuận), Ngày Âm và tự tính Tuổi mụ cho tab Vận hạn Động.
+
+2. GÓI 4B — BÀN ĐỒ 12 CUNG NÂNG CẤP (LỚP VẬN HẠN ĐỘNG, TỔNG HỢP LUẬN GIẢI & IN PDF):
+   - Nút "Đổ Vận hạn lên Bàn đồ →" trong tab Vận hạn Động giúp hiển thị trực tiếp Đại Hạn (ĐH), Lưu Niên (LN), Tiểu Hạn (TH), Tứ Lưu Tinh (L.Lộc, L.Kình, L.Đà, L.Mã) và cảnh báo Trùng điệp (⚠ Kỵ / ★ Lộc) ngay trên 12 ô cung.
+   - Thẻ "Tổng hợp Luận giải Sơ bộ Tự động" tóm lược Mệnh–Thân, độ sáng Chính tinh (hoặc Vô Chính Diệu mượn Đối cung), số lượng Cát/Hung cách phát hiện và lớp Vận hạn hiện hành.
+   - Nút "In / Xuất PDF" tạo trang lá số 12 cung chuẩn khổ ngang A4 sạch sẽ để in ấn hoặc lưu PDF.
+
+3. GÓI 4C — SỔ GHI CHÚ CÁ NHÂN XUYÊN SUỐT & ĐỒNG BỘ JSON:
+   - Khung "Ghi chú cá nhân" ngay trong trang đọc chi tiết của mọi mục (8 Mảng, 14 Chính tinh, 12 Cung, 32 Cách cục, 100 Thuật ngữ...), tự động lưu cục bộ theo thời gian thực.
+   - Mục "Sổ Ghi Chú cá nhân" trong Cài đặt cho phép duyệt, nhảy thẳng tới bài hoặc xóa nhanh; đồng bộ đầy đủ qua Xuất/Nhập tệp JSON.
+
+4. GÓI 4D — HỆ THỐNG TRẮC NGHIỆM 2.0 & VÁ TRIỆT ĐỂ LỖI ĐỒNG BỘ:
+   - Tự động sinh bộ lọc đầy đủ 7 chuyên đề của trọn bộ 26 câu hỏi (khắc phục lỗi ẩn 8 câu ở bản trước).
+   - Bổ sung chế độ "Ôn câu sai", thanh tiến độ tỷ lệ chính xác và lưu trữ kết quả trắc nghiệm lâu dài (localStorage + JSON).
+   - Vá lỗi nút "Chuyên đề Vô Chính Diệu →" trên Bàn đồ 12 Cung (chuyển đúng sang tab Sao → Vòng sao → Vô Chính Diệu) và chuẩn hóa lại nhãn số lượng 32 Cách cục.
+
+5. GÓI 4E — NÂNG CẤP SERVICE WORKER OFFLINE-FIRST (sw.js):
+   - Bổ sung bộ nhớ đệm riêng cho CDN giao diện tin cậy (Tailwind, Lucide, Google Fonts) theo chiến lược Stale-While-Revalidate, giúp PWA giữ nguyên định dạng ngay cả khi mở ngoại tuyến.
+
+--------------------------------------------------------------------------------
 PHIÊN BẢN 2026.12.27.21 — VÁ TRỌN BỘ 7 LỖI QA (P1/P2/P3) & ĐỒNG BỘ BẢN XEM TRƯỚC
 ================================================================================
 - [P1] Khắc phục lỗi liệt nút mở chi tiết ở toàn bộ 100 mục Từ điển Thuật ngữ và nút "Đọc chi tiết cung →" tại Bàn đồ 12 Cung (đồng bộ data-open-type / data-open-idx).

@@ -1,15 +1,24 @@
-// Service Worker — Tự động xóa cache cũ khi có phiên bản mới
-const APP_VERSION = '2026.12.27.21';
+// Service Worker — Tự động xóa cache cũ & hỗ trợ Offline-First (bao gồm CDN giao diện)
+const APP_VERSION = '2026.12.28.9';
 const CACHE_NAME = 'tu-vi-cam-nang-' + APP_VERSION;
+const CDN_CACHE_NAME = 'tu-vi-cam-nang-cdn-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './styles.css',
+  './app.js',
   './data.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png'
+];
+const TRUSTED_CDN_HOSTS = [
+  'cdn.tailwindcss.com',
+  'unpkg.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,7 +33,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME && k !== CDN_CACHE_NAME).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -45,7 +54,25 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  // Stale-While-Revalidate cho CDN tin cậy (Tailwind, Lucide, Google Fonts) để PWA chạy ngoại tuyến đủ giao diện
+  if (url.origin !== self.location.origin) {
+    if (!TRUSTED_CDN_HOSTS.includes(url.hostname)) return;
+    event.respondWith(
+      caches.open(CDN_CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const net = fetch(req).then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          }).catch(() => cached || new Response('', { status: 503, statusText: 'Offline CDN' }));
+          return cached || net;
+        })
+      )
+    );
+    return;
+  }
 
   // Network-First cho HTML (đảm bảo luôn nhận bản mới ngay khi có mạng)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
@@ -63,7 +90,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-While-Revalidate cho icon, manifest & tài nguyên tĩnh
+  // Stale-While-Revalidate cho data.js, ảnh 2K, icon & tài nguyên tĩnh nội bộ
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(req).then((res) => {

@@ -1,0 +1,1060 @@
+* { -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+    html, body { overscroll-behavior-y: contain; }
+    body {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 14% 0%, rgba(140, 45, 61, 0.075), transparent 44%),
+        radial-gradient(circle at 88% 6%, rgba(179, 131, 62, 0.095), transparent 42%);
+      color: #1F1815;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    html.dark body {
+      background-color: #110E14;
+      background-image:
+        radial-gradient(circle at 16% 0%, rgba(196, 77, 97, 0.16), transparent 45%),
+        radial-gradient(circle at 86% 8%, rgba(217, 172, 98, 0.11), transparent 42%);
+      color: #F6F1EC;
+    }
+    .font-editorial {
+      font-family: "Lora", "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    }
+    .font-body-serif .article-prose {
+      font-family: "Lora", "New York", "Iowan Old Style", Georgia, serif;
+      letter-spacing: 0.004em;
+    }
+    .article-prose {
+      max-width: 65ch;
+      letter-spacing: 0.005em;
+    }
+    .article-prose p + p {
+      margin-top: 0.75rem;
+    }
+    .star-mention {
+      display: inline;
+      padding: 0 1px;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 1.5px dotted currentColor;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .star-mention:hover { background-color: rgba(140, 45, 61, 0.08); }
+    .dark .star-mention:hover { background-color: rgba(255, 255, 255, 0.09); }
+    .star-mention::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: currentColor;
+      vertical-align: 0.18em;
+      margin-right: 3px;
+      opacity: 0.8;
+    }
+    .star-cat-main { color: #8C2D3D; }
+    .dark .star-cat-main { color: #EAA0AE; }
+    .star-cat-good { color: #0F766E; }
+    .dark .star-cat-good { color: #5EEAD4; }
+    .star-cat-malefic { color: #B45309; }
+    .dark .star-cat-malefic { color: #FBBF24; }
+
+    /* Interactive 12-Palace Chart Grid */
+    .tv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(74px, auto));
+      gap: 6px;
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .tv-grid {
+        grid-template-rows: repeat(4, minmax(92px, auto));
+        gap: 8px;
+      }
+    }
+    .tv-cell {
+      position: relative;
+      z-index: 2;
+      border-radius: 14px;
+      padding: 7px 6px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid rgba(28, 22, 20, 0.08);
+      background: rgba(255, 255, 255, 0.86);
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dark .tv-cell {
+      border-color: rgba(255, 255, 255, 0.09);
+      background: rgba(36, 27, 36, 0.82);
+    }
+    .tv-cell:active { transform: scale(0.97); }
+    .tv-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      position: relative;
+      z-index: 2;
+      border-radius: 16px;
+      border: 1px dashed rgba(140, 45, 61, 0.25);
+      background: rgba(250, 247, 242, 0.78);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .dark .tv-center {
+      border-color: rgba(224, 122, 142, 0.28);
+      background: rgba(28, 21, 29, 0.72);
+    }
+
+    .cite-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.15rem;
+      height: 1.15rem;
+      padding: 0 0.28rem;
+      margin-left: 0.16rem;
+      margin-right: 0.08rem;
+      vertical-align: super;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      border-radius: 9999px;
+      background: rgba(179, 131, 62, 0.16);
+      color: #8A6126;
+      border: 1px solid rgba(179, 131, 62, 0.28);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .cite-pill:hover, .cite-pill:active {
+      background: #8C2D3D;
+      color: #FFFFFF;
+      border-color: #8C2D3D;
+      transform: scale(1.06);
+    }
+    html.dark .cite-pill {
+      background: rgba(226, 188, 125, 0.16);
+      color: #E2BC7D;
+      border-color: rgba(226, 188, 125, 0.28);
+    }
+    html.dark .cite-pill:hover, html.dark .cite-pill:active {
+      background: #E07A8E;
+      color: #161014;
+      border-color: #E07A8E;
+    }
+    details.cite-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details.cite-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.cite-accordion[open] .cite-acc-chev {
+      transform: rotate(180deg);
+    }
+    .cite-acc-chev {
+      transition: transform 0.2s ease;
+    }
+    .glass-bar {
+      background: rgba(250, 247, 242, 0.84);
+      backdrop-filter: saturate(185%) blur(22px);
+      -webkit-backdrop-filter: saturate(185%) blur(22px);
+    }
+    html.dark .glass-bar {
+      background: rgba(20, 15, 24, 0.86);
+    }
+    .ios-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(140, 45, 61, 0.085);
+      box-shadow: 0 3px 16px rgba(42, 24, 20, 0.045);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .ios-card:hover {
+      border-color: rgba(140, 45, 61, 0.18);
+    }
+    html.dark .ios-card {
+      background: rgba(28, 22, 32, 0.94);
+      border: 1px solid rgba(255, 232, 224, 0.085);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+    }
+    html.dark .ios-card:hover {
+      border-color: rgba(224, 122, 142, 0.22);
+    }
+    .ios-card-press:active { transform: scale(0.985); }
+
+    .perf-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 132px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .jump-pill-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 25;
+      background: rgba(250, 247, 242, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(140, 45, 61, 0.12);
+    }
+    html.dark .jump-pill-bar {
+      background: rgba(20, 15, 24, 0.90);
+      border-color: rgba(224, 122, 142, 0.16);
+    }
+    .jump-pill-btn { white-space: nowrap; transition: transform 0.15s ease, background-color 0.16s ease; }
+    .jump-pill-btn:active { transform: scale(0.96); }
+
+    .sheet-backdrop { transition: opacity 0.22s ease; }
+    .sheet-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .dragging-live { transition: none !important; }
+
+    .font-scale-sm .article-prose { font-size: 0.9375rem; line-height: 1.70; }
+    .font-scale-md .article-prose { font-size: 1.03125rem; line-height: 1.76; }
+    .font-scale-lg .article-prose { font-size: 1.15625rem; line-height: 1.80; }
+    .font-scale-xl .article-prose { font-size: 1.28125rem; line-height: 1.84; }
+    @media (min-width: 1024px) {
+      body { padding-bottom: 48px; }
+    }
+
+    .reading-progress-track {
+      position: relative;
+      width: 100%;
+      height: 2.5px;
+      background-color: rgba(140, 45, 61, 0.10);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    html.dark .reading-progress-track { background-color: rgba(255, 255, 255, 0.08); }
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8C2D3D 0%, #D99B52 100%);
+      border-radius: 0 9999px 9999px 0;
+      will-change: width;
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card-pop { animation: cardPop 0.20s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .spin-loader { animation: spinSlow 0.9s linear infinite; }
+
+    /* Warm Candlelight Dim (Đọc đêm) */
+    html.warm-dim { color-scheme: dark; }
+    html.warm-dim body {
+      background-color: #19130E !important;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(217, 114, 134, 0.11), transparent 46%),
+        radial-gradient(circle at 86% 10%, rgba(226, 178, 107, 0.09), transparent 42%) !important;
+      color: #EFE3D5 !important;
+    }
+    html.warm-dim .ios-card {
+      background-color: #241B15 !important;
+      border-color: rgba(239, 210, 178, 0.14) !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38) !important;
+    }
+    html.warm-dim .glass-bar,
+    html.warm-dim .jump-pill-bar,
+    html.warm-dim #desktop-sidebar {
+      background-color: rgba(25, 19, 14, 0.94) !important;
+      border-color: rgba(239, 210, 178, 0.14) !important;
+    }
+    html.warm-dim #sheet-panel,
+    html.warm-dim #search-panel,
+    html.warm-dim #settings-panel,
+    html.warm-dim #pdf-panel,
+    html.warm-dim #gallery-panel,
+    html.warm-dim #shortcuts-panel {
+      background-color: #211812 !important;
+      color: #EFE3D5 !important;
+    }
+    html.warm-dim .warm-surface {
+      background-color: #2C2018 !important;
+      border-color: rgba(239, 210, 178, 0.14) !important;
+    }
+    html.warm-dim .text-muted { color: #B6A28E !important; }
+    html.warm-dim .reading-progress-track { background-color: rgba(235, 195, 160, 0.12); }
+    html.warm-dim .reading-progress-bar { background: linear-gradient(90deg, #B4485E 0%, #E8B874 100%); }
+
+
+    /* === Giấy Dó Cổ Ban Ngày (Sepia Daylight Theme) === */
+    html.sepia { color-scheme: light; }
+    html.sepia body {
+      background-color: #F3EBD8 !important;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(140, 45, 61, 0.06), transparent 46%),
+        radial-gradient(circle at 86% 12%, rgba(179, 131, 62, 0.11), transparent 44%) !important;
+      color: #2C221B !important;
+    }
+    html.sepia .ios-card {
+      background-color: #FAF4E6 !important;
+      border-color: rgba(122, 92, 54, 0.18) !important;
+      box-shadow: 0 6px 22px rgba(72, 48, 22, 0.06) !important;
+    }
+    html.sepia .glass-bar,
+    html.sepia .jump-pill-bar,
+    html.sepia #desktop-sidebar {
+      background-color: rgba(246, 238, 220, 0.94) !important;
+      border-color: rgba(122, 92, 54, 0.18) !important;
+    }
+    html.sepia #sheet-panel,
+    html.sepia #search-panel,
+    html.sepia #settings-panel,
+    html.sepia #pdf-panel,
+    html.sepia #gallery-panel,
+    html.sepia #shortcuts-panel {
+      background-color: #F7F0DF !important;
+      color: #2C221B !important;
+    }
+    html.sepia .warm-surface {
+      background-color: #EFE5CE !important;
+      border-color: rgba(122, 92, 54, 0.18) !important;
+    }
+    html.sepia .text-muted { color: #6B5844 !important; }
+    html.sepia .reading-progress-track { background-color: rgba(122, 92, 54, 0.14); }
+    html.sepia .reading-progress-bar { background: linear-gradient(90deg, #8C2D3D 0%, #B3833E 100%); }
+
+    /* === Reading Rhythm: Line-Height & Optimal Column Width === */
+    body.lh-compact .article-prose { line-height: 1.56 !important; }
+    body.lh-normal .article-prose { line-height: 1.78 !important; }
+    body.lh-relaxed .article-prose { line-height: 2.02 !important; }
+    body.rw-narrow #sheet-body { max-width: 68ch; }
+    body.rw-wide #sheet-body { max-width: 100%; }
+
+    /* === In-Article Find Highlight === */
+    mark.sheet-find-mark {
+      background: rgba(234, 179, 8, 0.38);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    mark.sheet-find-mark.is-current {
+      background: #D97706;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35);
+    }
+
+    /* === Performance & Accessibility (content-visibility, focus-visible, reduced-motion) === */
+    .cv-auto {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 180px;
+    }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #8C2D3D;
+      outline-offset: 2px;
+    }
+    .dark button:focus-visible, .dark a:focus-visible, .dark select:focus-visible, .dark input:focus-visible, .dark textarea:focus-visible {
+      outline-color: #E89AA9;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    #ios-toast {
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  
+    /* === Editorial 2K Illustrations (Batch 1) === */
+    .art-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F3ECE0 0%, #EAE0D0 100%);
+      border: 1px solid rgba(179, 131, 62, 0.22);
+    }
+    .dark .art-frame {
+      background: linear-gradient(135deg, #251C22 0%, #1C151A 100%);
+      border-color: rgba(226, 188, 125, 0.18);
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-card-press:hover .art-frame img {
+      transform: scale(1.025);
+    }
+    .art-hero-wrap {
+      aspect-ratio: 16 / 9;
+      max-height: 310px;
+      width: 100%;
+    }
+    .art-section-thumb {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .art-star-portrait {
+      aspect-ratio: 3 / 4;
+    }
+
+
+    /* === Package 2 (v2026.12.27.18): Skeleton Blur-up, Lightbox 2K & Focus Reader === */
+    @keyframes artShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .art-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 250, 242, 0.55) 50%, transparent 80%);
+      animation: artShimmer 1.55s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+    .dark .art-frame::before {
+      background: linear-gradient(105deg, transparent 20%, rgba(226, 188, 125, 0.14) 50%, transparent 80%);
+    }
+    .art-frame.art-loaded::before {
+      opacity: 0;
+      animation: none;
+    }
+    .art-frame img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
+    }
+    .art-frame:not(.art-loaded) img.art-fade {
+      opacity: 0;
+      filter: blur(6px);
+    }
+    .art-frame.art-loaded img.art-fade,
+    .art-frame img.is-loaded {
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    /* Zoomable artwork affordance (only on non-button figures, never hijacking card nav) */
+    figure.art-frame:not(.no-lightbox) {
+      cursor: zoom-in;
+    }
+    button figure.art-frame,
+    a figure.art-frame,
+    [data-open-type] figure.art-frame {
+      cursor: pointer;
+    }
+    figure.art-frame.is-zoomable::after {
+      content: '⊕ 2K';
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      color: #FAF7F2;
+      background: rgba(24, 18, 22, 0.62);
+      border: 1px solid rgba(226, 188, 125, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+    @media (hover: hover) {
+      figure.art-frame.is-zoomable::after {
+        opacity: 0;
+        transform: translateY(3px);
+      }
+      figure.art-frame.is-zoomable:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+        background: rgba(140, 45, 61, 0.88);
+      }
+    }
+
+    /* Lightbox 2K Museum Viewer */
+    #art-lightbox {
+      transition: opacity 0.24s ease;
+    }
+    #art-lightbox-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #art-lightbox-img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(226, 188, 125, 0.22);
+      transform-origin: center center;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      cursor: zoom-in;
+    }
+    #art-lightbox-img.is-zoomed {
+      cursor: grab;
+    }
+    #art-lightbox-img.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Focus Reader Mode inside #article-sheet */
+    #article-sheet.focus-mode #sheet-backdrop {
+      background-color: rgba(15, 11, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #article-sheet.focus-mode #sheet-outer {
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      #article-sheet.focus-mode #sheet-outer {
+        padding: 1rem;
+      }
+    }
+    #article-sheet.focus-mode #sheet-panel {
+      max-width: 840px;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      background-color: #FAF7F2;
+    }
+    @media (min-width: 640px) {
+      #article-sheet.focus-mode #sheet-panel {
+        height: 96vh;
+        max-height: 96vh;
+        border-radius: 22px;
+      }
+    }
+    .dark #article-sheet.focus-mode #sheet-panel {
+      background-color: #16121A;
+    }
+    .warm-dim #article-sheet.focus-mode #sheet-panel {
+      background-color: #1E1813;
+    }
+    html.sepia #article-sheet.focus-mode #sheet-panel {
+      background-color: #FAF4E6;
+    }
+    #article-sheet.focus-mode #sheet-aa-popover {
+      top: 90px;
+    }
+    #article-sheet.focus-mode #sheet-drag-pill {
+      display: none;
+    }
+    #article-sheet.focus-mode #sheet-drag-header {
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+    #article-sheet.focus-mode #sheet-body {
+      max-width: 68ch;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      padding-top: 1.75rem;
+      padding-bottom: 3rem;
+      line-height: 1.85;
+    }
+    @media (min-width: 640px) {
+      #article-sheet.focus-mode #sheet-body {
+        padding-left: 3rem;
+        padding-right: 3rem;
+      }
+    }
+    #article-sheet.focus-mode #sheet-footer {
+      display: none;
+    }
+    #sheet-focus-btn.is-active {
+      background-color: #8C2D3D;
+      color: #FFFFFF;
+    }
+
+/* === Phase 3: View Transitions API & Expanded Chart 12 Mobile Mode === */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
+.tv-grid-scroll-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.tv-grid-expanded {
+  min-width: 680px !important;
+}
+.tv-grid-expanded .tv-cell {
+  min-height: 118px !important;
+  padding: 8px !important;
+}
+.tv-grid-expanded .tv-cell .truncate {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* =========================================================================
+   v2026.12.28.6 — Gói A: Mỹ thuật Ấn phẩm & Thẻ Sưu tầm
+   ========================================================================= */
+
+/* 1. Subtle SVG paper grain noise on light & sepia themes */
+html:not(.dark):not(.warm-dim) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+html.sepia body::before {
+  opacity: 0.044;
+}
+
+/* 2. Gold corner filigree for Hero & Chart 12 Thiên Bàn */
+.filigree-frame {
+  position: relative;
+}
+.filigree-corners {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+.filigree-corners-tight {
+  inset: 5px;
+}
+.filigree-corners i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(179, 131, 62, 0.58);
+  border-style: solid;
+  border-width: 0;
+  display: block;
+}
+.filigree-corners-tight i {
+  width: 12px;
+  height: 12px;
+}
+.filigree-corners i::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: rgba(179, 131, 62, 0.42);
+  border-style: solid;
+  border-width: 0;
+}
+.dark .filigree-corners i,
+html.warm-dim .filigree-corners i {
+  border-color: rgba(226, 188, 125, 0.5);
+}
+.dark .filigree-corners i::after,
+html.warm-dim .filigree-corners i::after {
+  border-color: rgba(226, 188, 125, 0.35);
+}
+.filigree-corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 4px; }
+.filigree-corners i:nth-child(1)::after { top: 3px; left: 3px; border-top-width: 1px; border-left-width: 1px; }
+.filigree-corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 4px; }
+.filigree-corners i:nth-child(2)::after { top: 3px; right: 3px; border-top-width: 1px; border-right-width: 1px; }
+.filigree-corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 4px; }
+.filigree-corners i:nth-child(3)::after { bottom: 3px; left: 3px; border-bottom-width: 1px; border-left-width: 1px; }
+.filigree-corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 4px; }
+.filigree-corners i:nth-child(4)::after { bottom: 3px; right: 3px; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* 3. Full-bleed 3:4 Collector Poster Cards (14 Chính tinh & 12 Phụ tinh) */
+.star-poster-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(179, 131, 62, 0.24);
+  background: #1B1418;
+  box-shadow: 0 6px 18px rgba(24, 16, 12, 0.12);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s ease,
+              border-color 0.26s ease;
+  isolation: isolate;
+}
+.star-poster-card:hover,
+.star-poster-card:focus-visible {
+  transform: translateY(-3px);
+}
+.star-poster-card:active {
+  transform: scale(0.985);
+}
+.star-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+.star-poster-card:hover .star-poster-img {
+  transform: scale(1.045);
+}
+.star-poster-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 11, 14, 0.56) 0%,
+    rgba(16, 11, 14, 0.08) 32%,
+    rgba(16, 11, 14, 0.32) 56%,
+    rgba(14, 10, 13, 0.92) 86%,
+    rgba(14, 10, 13, 0.97) 100%
+  );
+}
+.star-poster-frame-inset {
+  position: absolute;
+  inset: 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 188, 125, 0.22);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.26s ease;
+}
+.star-poster-card:hover .star-poster-frame-inset {
+  border-color: rgba(226, 188, 125, 0.5);
+}
+.star-poster-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  text-align: left;
+}
+
+/* Seal-style Ngũ hành stamp badge (Triện ấn) */
+.element-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  border: 1.5px solid currentColor;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.element-seal-tho { color: #F5D08A; background: rgba(120, 74, 24, 0.72); }
+.element-seal-kim { color: #E8EEF5; background: rgba(71, 85, 105, 0.74); }
+.element-seal-thuy { color: #93D5FA; background: rgba(14, 65, 108, 0.74); }
+.element-seal-moc { color: #86EFAC; background: rgba(15, 82, 54, 0.74); }
+.element-seal-hoa { color: #FDA4AF; background: rgba(136, 28, 46, 0.78); }
+
+/* Element-tinted hover glow */
+.star-poster-card[data-el="Thổ"]:hover,
+.star-poster-card[data-el="Thổ"]:focus-visible {
+  border-color: rgba(217, 155, 58, 0.85);
+  box-shadow: 0 12px 28px -6px rgba(179, 131, 62, 0.45), 0 0 0 1px rgba(226, 188, 125, 0.4);
+}
+.star-poster-card[data-el="Kim"]:hover,
+.star-poster-card[data-el="Kim"]:focus-visible {
+  border-color: rgba(186, 202, 224, 0.85);
+  box-shadow: 0 12px 28px -6px rgba(148, 163, 184, 0.45), 0 0 0 1px rgba(203, 213, 225, 0.4);
+}
+.star-poster-card[data-el="Thủy"]:hover,
+.star-poster-card[data-el="Thủy"]:focus-visible {
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 12px 28px -6px rgba(14, 116, 144, 0.48), 0 0 0 1px rgba(125, 211, 252, 0.4);
+}
+.star-poster-card[data-el="Mộc"]:hover,
+.star-poster-card[data-el="Mộc"]:focus-visible {
+  border-color: rgba(52, 211, 153, 0.85);
+  box-shadow: 0 12px 28px -6px rgba(16, 145, 96, 0.45), 0 0 0 1px rgba(110, 231, 183, 0.4);
+}
+.star-poster-card[data-el="Hỏa"]:hover,
+.star-poster-card[data-el="Hỏa"]:focus-visible {
+  border-color: rgba(244, 63, 94, 0.85);
+  box-shadow: 0 12px 28px -6px rgba(190, 24, 61, 0.48), 0 0 0 1px rgba(251, 113, 133, 0.4);
+}
+
+/* 4. Chart 12: 4-Layer Star Color Coding & Tuần–Triệt Seal Frames */
+.tv-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  min-height: 15px;
+  border-radius: 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  border: 1.5px solid currentColor;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.tv-seal-tuan {
+  color: #9A3412;
+  background: rgba(234, 88, 12, 0.12);
+}
+.dark .tv-seal-tuan,
+html.warm-dim .tv-seal-tuan {
+  color: #FDBA74;
+  background: rgba(234, 88, 12, 0.22);
+}
+.tv-seal-triet {
+  color: #9F1239;
+  background: rgba(190, 18, 60, 0.12);
+}
+.dark .tv-seal-triet,
+html.warm-dim .tv-seal-triet {
+  color: #FDA4AF;
+  background: rgba(190, 18, 60, 0.24);
+}
+.tv-star-cat {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.1);
+}
+.dark .tv-star-cat,
+html.warm-dim .tv-star-cat {
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.16);
+}
+.tv-star-sat {
+  color: #BE123C;
+  background: rgba(244, 63, 94, 0.1);
+}
+.dark .tv-star-sat,
+html.warm-dim .tv-star-sat {
+  color: #FDA4AF;
+  background: rgba(244, 63, 94, 0.16);
+}
+.tv-star-neutral {
+  color: #5C534E;
+  background: rgba(0, 0, 0, 0.055);
+}
+.dark .tv-star-neutral,
+html.warm-dim .tv-star-neutral {
+  color: #BDB5B0;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* 5. 3D Flip Animation on 100 Flashcards */
+.fc-scene {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+.fc-card-inner {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.fc-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.fc-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  min-height: 256px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fc-face-front {
+  transform: rotateY(0deg);
+}
+.fc-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-poster-card,
+  .star-poster-img {
+    transition: none !important;
+  }
+  .star-poster-card:hover,
+  .star-poster-card:hover .star-poster-img {
+    transform: none !important;
+  }
+  .fc-card-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+  .fc-card-inner .fc-face-back {
+    transform: none !important;
+    display: none;
+  }
+  .fc-card-inner.is-flipped .fc-face-front {
+    display: none;
+  }
+  .fc-card-inner.is-flipped .fc-face-back {
+    display: flex;
+  }
+}
+
+/* =========================================================================
+   v2026.12.28.7 — Gói B: Trải nghiệm Đọc chuẩn Apple Books
+   ========================================================================= */
+
+/* 1. Aa Popover surface across all 4 themes */
+#sheet-aa-popover {
+  box-shadow: 0 18px 44px -10px rgba(24, 16, 12, 0.24), 0 0 0 1px rgba(179, 131, 62, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+html.sepia #sheet-aa-popover {
+  background-color: rgba(250, 244, 230, 0.98) !important;
+  border-color: rgba(122, 92, 54, 0.22) !important;
+}
+html.warm-dim #sheet-aa-popover {
+  background-color: rgba(36, 27, 21, 0.98) !important;
+  border-color: rgba(235, 195, 160, 0.16) !important;
+}
+#sheet-aa-btn[aria-expanded="true"] {
+  background-color: #8C2D3D;
+  color: #FFFFFF;
+}
+
+/* 2. Auto-hide secondary reading chrome on scroll-down */
+.sheet-chrome-collapsible {
+  max-height: 84px;
+  opacity: 1;
+  transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease,
+              padding 0.24s ease,
+              border-width 0.24s ease;
+}
+#article-sheet.sheet-chrome-hidden #sheet-subtoolbar,
+#article-sheet.sheet-chrome-hidden #sheet-toc-bar,
+#article-sheet.sheet-chrome-hidden #sheet-footer {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0 !important;
+  border-width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 3. Lora Drop Cap for opening paragraphs of 8 Sections & 14 Stars */
+.editorial-dropcap::first-letter {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  float: left;
+  font-size: 3.05em;
+  line-height: 0.86;
+  font-weight: 700;
+  padding: 0.08em 0.16em 0.02em 0;
+  color: #8C2D3D;
+}
+.dark .editorial-dropcap::first-letter,
+html.warm-dim .editorial-dropcap::first-letter {
+  color: #E2BC7D;
+}
+
+/* 4. 3px Color-Coded Left-Border Knowledge Blocks */
+.kb-block {
+  border-left-width: 3.5px !important;
+  border-left-style: solid !important;
+}
+.kb-essence {
+  border-left-color: #B3833E !important;
+}
+.kb-cat {
+  border-left-color: #059669 !important;
+}
+.kb-hung {
+  border-left-color: #BE123C !important;
+}
+.kb-cure {
+  border-left-color: #0284C7 !important;
+}
+.dark .kb-essence, html.warm-dim .kb-essence { border-left-color: #E2BC7D !important; }
+.dark .kb-cat, html.warm-dim .kb-cat { border-left-color: #34D399 !important; }
+.dark .kb-hung, html.warm-dim .kb-hung { border-left-color: #FB7185 !important; }
+.dark .kb-cure, html.warm-dim .kb-cure { border-left-color: #38BDF8 !important; }
+
+/* 5. Rich Prev/Next Preview Cards at bottom of #sheet-body */
+.sheet-nav-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sheet-nav-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(140, 45, 61, 0.35);
+  box-shadow: 0 8px 20px -8px rgba(24, 16, 12, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-chrome-collapsible,
+  .sheet-nav-card {
+    transition: none !important;
+  }
+  .sheet-nav-card:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================================================
+   v2026.12.28.8 — Gói C: Sử dụng Thông minh & Cảm hứng mỗi ngày
+   ========================================================================= */
+.tv-star-link {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.16s ease, text-decoration-color 0.16s ease;
+}
+.tv-star-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.daily-art-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1B1418;
+}
+@media (min-width: 640px) {
+  .daily-art-wrap {
+    aspect-ratio: 3 / 4;
+    width: 128px;
+  }
+}
+
