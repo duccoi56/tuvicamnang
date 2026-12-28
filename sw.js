@@ -1,9 +1,10 @@
 // Service Worker — Tự động xóa cache cũ khi có phiên bản mới
-const APP_VERSION = '2026.12.27.13';
+const APP_VERSION = '2026.12.27.21';
 const CACHE_NAME = 'tu-vi-cam-nang-' + APP_VERSION;
 const CORE_ASSETS = [
   './',
   './index.html',
+  './data.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -71,7 +72,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
       return cached || networkFetch;
     })
   );
