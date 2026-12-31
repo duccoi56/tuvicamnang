@@ -2220,7 +2220,7 @@ const SVG_UI = {
         const tuHoa = (labStars && labStars.tuHoa && labStars.tuHoa[br.idx]) || [];
         const tBadges = [];
         if (labTiming) {
-          if (labTiming.activeDecade && labTiming.activeDecade.brIdx === br.idx) tBadges.push(`ĐH ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t`);
+          if (!labTiming.isDongHan && labTiming.activeDecade && labTiming.activeDecade.brIdx === br.idx) tBadges.push(`ĐH ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t`);
           if (labTiming.lnBranchIdx === br.idx) tBadges.push(`LN ${labTiming.targetYear}`);
           if (labTiming.tieuHanBr === br.idx) tBadges.push('Tiểu Hạn');
           if (labTiming.luuLoc === br.idx) tBadges.push('L.Lộc');
@@ -2250,7 +2250,7 @@ const SVG_UI = {
 
       const centerTitle = labStars ? esc(labStars.label) : `Bàn đồ 12 Cung · Mệnh tại ${esc(TV_BRANCHES[menhIdx].name)}`;
       const timingSummary = labTiming
-        ? `<p><strong>Đại Hạn:</strong> ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${esc(labTiming.activeDecade.palName)} · ${esc(labTiming.activeDecade.canChi)})<br/><strong>Lưu Niên ${labTiming.targetYear}:</strong> ${esc(labTiming.lnCanChi)} tại ${esc(labTiming.lnPalName)}</p>`
+        ? `<p><strong>${labTiming.isDongHan ? 'Đồng Hạn' : 'Đại Hạn'}:</strong> ${labTiming.isDongHan ? `${labTiming.age}t (trước ĐH 1: ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t)` : `${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${esc(labTiming.activeDecade.palName)} · ${esc(labTiming.activeDecade.canChi)})`}<br/><strong>Lưu Niên ${labTiming.targetYear}:</strong> ${esc(labTiming.lnCanChi)} tại ${esc(labTiming.lnPalName)}</p>`
         : '';
       const formsSummary = detectedForms.length
         ? `<p><strong>Cách cục tại Mệnh:</strong> ${detectedForms.map(f => esc(f.label)).join(' · ')}</p>`
@@ -2287,7 +2287,7 @@ const SVG_UI = {
             <p><strong>${centerTitle}</strong></p>
             ${timingSummary}
             ${formsSummary}
-            <p style="font-size:10px;color:#6E6661;">Xuất từ Phòng Lab Tử Vi PWA v2026.12.28.9</p>
+            <p style="font-size:10px;color:#6E6661;">Xuất từ Phòng Lab Tử Vi PWA v2026.12.28.11</p>
             <button class="no-print" onclick="window.print()" style="margin-top:6px;padding:6px 14px;border:none;border-radius:8px;background:#8C2D3D;color:#fff;font-weight:700;cursor:pointer;">In / Lưu PDF ngay</button>
           </div>
         </div>
@@ -2308,7 +2308,7 @@ const SVG_UI = {
     function buildBackupPayload() {
       return {
         app: 'tu-vi-cam-nang',
-        version: typeof APP_VERSION !== 'undefined' ? APP_VERSION : '2026.12.28.9',
+        version: typeof APP_VERSION !== 'undefined' ? APP_VERSION : '2026.12.28.11',
         exportedAt: new Date().toISOString(),
         data: {
           theme: state.theme,
@@ -2957,21 +2957,38 @@ const SVG_UI = {
           res.push({ formId: '__vcd__', idx: -1, label: 'Mệnh Vô Chính Diệu', kind: 'vcd' });
         }
       }
-      // 2. Cực Hướng Ly Minh (Tử Vi độc tọa Ngọ)
-      if (menhIdx === 6 && mMaj.length === 1 && hasM('Tử Vi')) add('form-cuc-huong-ly-minh', 'Cực Hướng Ly Minh', 'cat');
-      // 3. Tử Phủ Triều Viên / Đồng Cung (Dần/Thân)
-      if ((menhIdx === 2 || menhIdx === 8) && hasM('Tử Vi') && hasM('Thiên Phủ')) add('form-tu-phu-trieu-vien', 'Tử Phủ Đồng Cung', 'cat');
+      const mHasKy = ((labStars.tuHoa && labStars.tuHoa[menhIdx]) || []).some(h => h.tag === 'Hóa Kỵ');
+      const mHasTuSat = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'].some(s => mAux.includes(s));
+      const mHasHoaLinh = mAux.includes('Hỏa Tinh') || mAux.includes('Linh Tinh');
+      const t1Maj = labStars.major[t1] || [], t2Maj = labStars.major[t2] || [];
+
+      // 2. Cực Hướng Ly Minh (Tử Vi độc tọa Ngọ, không bị Tứ Sát / Hóa Kỵ đồng cung phá cách)
+      if (menhIdx === 6 && mMaj.length === 1 && hasM('Tử Vi') && !mHasTuSat && !mHasKy) add('form-cuc-huong-ly-minh', 'Cực Hướng Ly Minh', 'cat');
+      // 3. Tử Phủ Triều Viên / Đồng Cung
+      if ((menhIdx === 2 || menhIdx === 8) && hasM('Tử Vi') && hasM('Thiên Phủ')) {
+        add('form-tu-phu-trieu-vien', 'Tử Phủ Đồng Cung', 'cat');
+      } else {
+        const hasTuPhuTri = (t1Maj.includes('Tử Vi') && t2Maj.includes('Thiên Phủ'))
+          || (t2Maj.includes('Tử Vi') && t1Maj.includes('Thiên Phủ'));
+        if (hasTuPhuTri) add('form-tu-phu-trieu-vien', 'Tử Phủ Triều Viên', 'cat');
+      }
+      // 3b. Phủ Tướng Triều Viên (Mệnh không có Phủ/Tướng, hai cung Tam hợp Tài–Quan có Thiên Phủ và Thiên Tướng củng chiếu)
+      if (!hasM('Thiên Phủ') && !hasM('Thiên Tướng')) {
+        const hasPhuTuongTri = (t1Maj.includes('Thiên Phủ') && t2Maj.includes('Thiên Tướng'))
+          || (t2Maj.includes('Thiên Phủ') && t1Maj.includes('Thiên Tướng'));
+        if (hasPhuTuongTri) add('form-phu-tuong-trieu-vien', 'Phủ Tướng Triều Viên', 'cat');
+      }
       // 4. Quân Thần Khánh Hội (Tử Vi + Tả Phù + Hữu Bật trong tam phương/giáp)
       const taHuuGiap = (g1Aux.includes('Tả Phù') && g2Aux.includes('Hữu Bật')) || (g1Aux.includes('Hữu Bật') && g2Aux.includes('Tả Phù'));
       if (hasM('Tử Vi') && ((hasTri('Tả Phù') && hasTri('Hữu Bật')) || taHuuGiap)) add('form-quan-than-khanh-hoi', 'Quân Thần Khánh Hội', 'cat');
-      // 5. Nhật Chiếu Lôi Môn (Thái Dương tại Mão)
-      if (menhIdx === 3 && hasM('Thái Dương')) add('form-nhat-chieu-loi-mon', 'Nhật Chiếu Lôi Môn', 'cat');
+      // 5. Nhật Chiếu Lôi Môn (Thái Dương tại Mão, không bị Kỵ + Sát đồng cung phá nặng)
+      if (menhIdx === 3 && hasM('Thái Dương') && !(mHasKy && mHasTuSat)) add('form-nhat-chieu-loi-mon', 'Nhật Chiếu Lôi Môn', 'cat');
       // 6. Dương Lương Xương Lộc (Thái Dương + Thiên Lương tại Mão + Văn Xương + Lộc)
       if (menhIdx === 3 && hasM('Thái Dương') && hasM('Thiên Lương') && hasTri('Văn Xương') && (hasTri('Lộc Tồn') || triHoa.includes('Hóa Lộc'))) {
         add('form-duong-luong-xuong-loc', 'Dương Lương Xương Lộc', 'cat');
       }
-      // 7. Nguyệt Lãng Thiên Môn (Thái Âm tại Hợi)
-      if (menhIdx === 11 && hasM('Thái Âm')) add('form-nguyet-lang-thien-mon', 'Nguyệt Lãng Thiên Môn', 'cat');
+      // 7. Nguyệt Lãng Thiên Môn (Thái Âm tại Hợi, tránh Hỏa/Linh đồng cung phá cách "phản thành thập ác")
+      if (menhIdx === 11 && hasM('Thái Âm') && !mHasHoaLinh) add('form-nguyet-lang-thien-mon', 'Nguyệt Lãng Thiên Môn', 'cat');
       // 8. Cự Nhật Đồng Cung (Dần/Thân)
       if ((menhIdx === 2 || menhIdx === 8) && hasM('Cự Môn') && hasM('Thái Dương')) add('form-cu-nhat-dong-cung', 'Cự Nhật Đồng Cung', 'cat');
       // 9. Cự Cơ Đồng Lâm (Mão/Dậu)
@@ -2992,8 +3009,33 @@ const SVG_UI = {
       if ((menhIdx === 0 || menhIdx === 11) && hasM('Tham Lang') && (hasTri('Kình Dương') || hasTri('Đà La') || hasTri('Văn Khúc') || triHoa.includes('Hóa Kỵ'))) add('form-phiem-thuy-dao-hoa', 'Phiếm Thủy Đào Hoa', 'hung');
       // 17. Hung: Phong Lưu Thái Trượng (Tham Lang + Đà La tại Dần)
       if (menhIdx === 2 && hasM('Tham Lang') && mAux.includes('Đà La')) add('form-phong-luu-thai-truong', 'Phong Lưu Thái Trượng', 'hung');
-      // 18. Mã Đầu Đới Kiếm (Kình Dương tại Ngọ đồng cung Tham Lang / Thiên Đồng / Tử Vi)
-      if (menhIdx === 6 && mAux.includes('Kình Dương') && (hasM('Tham Lang') || hasM('Thiên Đồng') || hasM('Tử Vi'))) add('form-ma-dau-doi-kiem', 'Mã Đầu Đới Kiếm', 'cat');
+      // 18. Mã Đầu Đới Kiếm / Mã Đầu Đới Tiễn (Tham Lang hoặc Thiên Đồng + Kình Dương tại Ngọ — phân loại hung/biến cách khớp data.js)
+      if (menhIdx === 6 && mAux.includes('Kình Dương') && (hasM('Tham Lang') || hasM('Thiên Đồng'))) add('form-ma-dau-doi-kiem', 'Mã Đầu Đới Kiếm', 'hung');
+      // 18b. Thạch Trung Ẩn Ngọc (Cự Môn độc tọa Tý/Ngọ hội Lộc / Tam Hóa / Lục Cát)
+      if ((menhIdx === 0 || menhIdx === 6) && mMaj.length === 1 && hasM('Cự Môn') && (hasTri('Lộc Tồn') || triHoa.includes('Hóa Lộc') || triHoa.includes('Hóa Quyền') || triHoa.includes('Hóa Khoa'))) {
+        add('form-thach-trung-an-ngoc', 'Thạch Trung Ẩn Ngọc', 'cat');
+      }
+      // 18c. Nhật Nguyệt Phản Bối (Thái Dương tại Tuất, Thái Âm tại Thìn khi Mệnh nằm trên trục Thìn–Tuất)
+      if ((menhIdx === 4 || menhIdx === 10) && (labStars.major[10] || []).includes('Thái Dương') && (labStars.major[4] || []).includes('Thái Âm')) {
+        add('form-nhat-nguyet-phan-boi', 'Nhật Nguyệt Phản Bối', 'hung');
+      }
+      // 18d. Linh Xương Đà Vũ (Linh Tinh + Văn Xương + Đà La + Vũ Khúc hội tụ tam phương tứ chính Mệnh)
+      if (hasTri('Linh Tinh') && hasTri('Văn Xương') && hasTri('Đà La') && hasTri('Vũ Khúc')) {
+        add('form-linh-xuong-da-vu', 'Linh Xương Đà Vũ', 'hung');
+      }
+      // 18e. Hỏa Linh Giáp Mệnh
+      if ((g1Aux.includes('Hỏa Tinh') && g2Aux.includes('Linh Tinh')) || (g1Aux.includes('Linh Tinh') && g2Aux.includes('Hỏa Tinh'))) {
+        add('form-hoa-linh-giap-menh', 'Hỏa Linh Giáp Mệnh', 'hung');
+      }
+      // 18f. Thất Sát Tứ Sát (Thất Sát tọa Mệnh hội đủ Kình, Đà, Hỏa, Linh)
+      if (hasM('Thất Sát') && ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'].every(s => hasTri(s))) {
+        add('form-that-sat-tu-sat', 'Thất Sát Tứ Sát', 'hung');
+      }
+      // 18g. Cự Phùng Tứ Sát (Cự Môn hãm Tứ Mộ tọa Mệnh hội từ 2 sát tinh trở lên trong Tứ Sát)
+      if ([1, 4, 7, 10].includes(menhIdx) && hasM('Cự Môn')) {
+        const satCnt = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'].filter(s => hasTri(s)).length;
+        if (satCnt >= 2) add('form-cu-phung-tu-sat', 'Cự Phùng Tứ Sát', 'hung');
+      }
       // 19. Hung: Không Kiếp Giáp Mệnh hoặc Mệnh Lý Phùng Không
       if ((g1Aux.includes('Địa Không') && g2Aux.includes('Địa Kiếp')) || (g1Aux.includes('Địa Kiếp') && g2Aux.includes('Địa Không'))) {
         add('form-khong-kiep-tai-phuc', 'Không Kiếp Giáp Mệnh', 'hung');
@@ -3355,7 +3397,7 @@ const SVG_UI = {
                   ${sp.brightnessDisputes.map(d => `
                     <div class="rounded-[12px] p-2.5 bg-white/80 dark:bg-white/[0.05] text-[12px] space-y-0.5">
                       <p class="font-bold">${esc(d.star)} tại ${esc(d.branch)} <span class="text-muted font-normal">· Toàn Thư:</span> <span class="text-teal-700 dark:text-teal-300">${esc(d.toanThu)}</span> <span class="text-muted font-normal">vs. VN:</span> <span class="text-violet-700 dark:text-violet-300">${esc(d.vn)}</span></p>
-                      <p class="text-[11.5px] text-[#4A433E] dark:text-[#D1C9C3]">${esc(d.note)}</p>
+                      ${d.note ? `<p class="text-[11.5px] text-[#4A433E] dark:text-[#D1C9C3]">${esc(d.note)}</p>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -3722,7 +3764,7 @@ const SVG_UI = {
             ${state.chartLabTiming ? (() => {
               const tm = state.chartLabTiming;
               const pills = [];
-              if (tm.activeDecade && tm.activeDecade.brIdx === br.idx) pills.push('<span class="text-[8px] font-bold px-1 rounded bg-[#8C2D3D] text-white">ĐH</span>');
+              if (!tm.isDongHan && tm.activeDecade && tm.activeDecade.brIdx === br.idx) pills.push('<span class="text-[8px] font-bold px-1 rounded bg-[#8C2D3D] text-white">ĐH</span>');
               if (tm.lnBranchIdx === br.idx) pills.push('<span class="text-[8px] font-bold px-1 rounded bg-teal-700 text-white">LN</span>');
               if (tm.tieuHanBr === br.idx) pills.push('<span class="text-[8px] font-bold px-1 rounded bg-violet-600 text-white">TH</span>');
               if (tm.luuLoc === br.idx) pills.push('<span class="text-[8px] font-bold px-1 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-200">L.Lộc</span>');
@@ -3767,7 +3809,7 @@ const SVG_UI = {
             <div class="mt-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08] space-y-1.5 text-[#3D3530] dark:text-[#DFD8D3] leading-relaxed">
               <p><strong>1. Mệnh tại ${esc(TV_BRANCHES[menhIdx].name)} (${esc(TV_BRANCHES[menhIdx].el)}):</strong> ${esc(mSummary)}.</p>
               <p><strong>2. Quét Cách cục tự động:</strong> Phát hiện ${detectedForms.length ? `<strong>${catCount}</strong> Cát cách / tín hiệu tốt và <strong>${hungCount}</strong> Hung cách cần lưu ý cứu giải` : 'chưa rơi vào mẫu cách cực đoan cố định — cần xét kỹ Tam phương tứ chính và Tứ Hóa'}.</p>
-              ${labTiming ? `<p><strong>3. Lớp Vận hạn Động (${labTiming.targetYear}):</strong> Đại Hạn <strong>${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t</strong> tại ${esc(labTiming.activeDecade.palName)} (${esc(labTiming.activeDecade.canChi)}) · Lưu Niên tại <strong>${esc(labTiming.lnPalName)}</strong> (${esc(labTiming.lnCanChi)})${ovText ? ` · <strong>Trùng điệp:</strong> ${esc(ovText)}` : ''}.</p>` : ''}
+              ${labTiming ? `<p><strong>3. Lớp Vận hạn Động (${labTiming.targetYear}):</strong> ${labTiming.isDongHan ? `<strong>Đồng Hạn (${labTiming.age}t)</strong> — chưa vào Đại Hạn 1 (${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t)` : `Đại Hạn <strong>${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t</strong> tại ${esc(labTiming.activeDecade.palName)} (${esc(labTiming.activeDecade.canChi)})`} · Lưu Niên tại <strong>${esc(labTiming.lnPalName)}</strong> (${esc(labTiming.lnCanChi)})${ovText ? ` · <strong>Trùng điệp:</strong> ${esc(ovText)}` : ''}.</p>` : ''}
             </div>
           </details>
         `;
@@ -3778,7 +3820,7 @@ const SVG_UI = {
           <div class="text-[12px] leading-snug">
             <span class="font-bold text-teal-800 dark:text-teal-200">Đang hiển thị sao từ Lab:</span>
             <span class="text-[#3D3530] dark:text-[#DFD8D3]">${esc(labStars.label)}</span>
-            ${labTiming ? `<span class="block text-[11px] font-semibold text-[#8C2D3D] dark:text-[#E89AA9] mt-0.5">+ Lớp Vận hạn Động: ĐH ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${esc(labTiming.activeDecade.palName)}) · LN ${labTiming.targetYear} (${esc(labTiming.lnCanChi)})</span>` : ''}
+            ${labTiming ? `<span class="block text-[11px] font-semibold text-[#8C2D3D] dark:text-[#E89AA9] mt-0.5">+ Lớp Vận hạn Động: ${labTiming.isDongHan ? `Đồng Hạn ${labTiming.age}t` : `ĐH ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${esc(labTiming.activeDecade.palName)})`} · LN ${labTiming.targetYear} (${esc(labTiming.lnCanChi)})</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" data-chart-print="1" class="text-[11px] font-semibold px-2.5 h-7 rounded-full bg-[#8C2D3D] text-white hover:bg-[#742230] transition-colors">In / Xuất PDF</button>
@@ -3822,7 +3864,7 @@ const SVG_UI = {
             ${labStars.tuHoa && labStars.tuHoa[selIdx] && labStars.tuHoa[selIdx].length ? `<p><strong>Tứ Hóa năm sinh tại cung:</strong> ${labStars.tuHoa[selIdx].map(h => `<span class="font-bold ${h.cls}">${esc(h.star)} (${esc(h.tag)})</span>`).join(' · ')}</p>` : ''}
             ${labTiming ? (() => {
               const items = [];
-              if (labTiming.activeDecade && labTiming.activeDecade.brIdx === selIdx) items.push(`Đại Hạn ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${labTiming.activeDecade.canChi})`);
+              if (!labTiming.isDongHan && labTiming.activeDecade && labTiming.activeDecade.brIdx === selIdx) items.push(`Đại Hạn ${labTiming.activeDecade.startAge}–${labTiming.activeDecade.endAge}t (${labTiming.activeDecade.canChi})`);
               if (labTiming.lnBranchIdx === selIdx) items.push(`Lưu Niên ${labTiming.targetYear} (${labTiming.lnCanChi})`);
               if (labTiming.tieuHanBr === selIdx) items.push('Tiểu Hạn Nam Phái');
               if (labTiming.luuLoc === selIdx) items.push('Lưu Lộc Tồn');
@@ -4460,6 +4502,9 @@ const SVG_UI = {
           if (!hay.includes(q)) return false;
         }
         return true;
+      }).sort((a, b) => {
+        const lc = String(a.letter || '').localeCompare(String(b.letter || ''), 'vi');
+        return lc !== 0 ? lc : String(a.term || '').localeCompare(String(b.term || ''), 'vi');
       });
     }
 
@@ -4523,7 +4568,7 @@ const SVG_UI = {
           flashEl.innerHTML = `
             <div class="ios-card rounded-[24px] p-8 text-center space-y-3">
               <p class="text-sm font-semibold">Không còn mục nào phù hợp bộ lọc hiện tại.</p>
-              <button type="button" data-gl-reset="1" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#8C2D3D] text-white">Xem lại toàn bộ 85 mục</button>
+              <button type="button" data-gl-reset="1" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#8C2D3D] text-white">Xem lại toàn bộ ${all.length} mục</button>
             </div>`;
           return;
         }
@@ -4958,6 +5003,7 @@ const SVG_UI = {
         const palName = PALACE_NAMES_CW[(brIdx - menhIdx + 12) % 12];
         decades.push({ k, startAge, endAge, brIdx, stemIdx, canChi: LAB_STEMS[stemIdx] + ' ' + LAB_BRANCHES[brIdx], palName });
       }
+      const isDongHan = age < cucNum;
       const activeDecade = decades.find(d => age >= d.startAge && age <= d.endAge) || decades[0];
 
       const lnStemIdx = ((targetYear - 4) % 10 + 10) % 10;
@@ -4985,11 +5031,11 @@ const SVG_UI = {
         const kyLayers = [];
         const locLayers = [];
         if ((natalHoaByBr[br] || []).some(h => h.tag === 'Hóa Kỵ')) kyLayers.push('Nguyên cục (' + natalRow.ky + ')');
-        if ((dhHoaByBr[br] || []).some(h => h.tag === 'Hóa Kỵ')) kyLayers.push('Đại Hạn (' + dhRow.ky + ')');
+        if (!isDongHan && (dhHoaByBr[br] || []).some(h => h.tag === 'Hóa Kỵ')) kyLayers.push('Đại Hạn (' + dhRow.ky + ')');
         if ((lnHoaByBr[br] || []).some(h => h.tag === 'Hóa Kỵ')) kyLayers.push('Lưu Niên (' + lnRow.ky + ')');
 
         if ((natalHoaByBr[br] || []).some(h => h.tag === 'Hóa Lộc')) locLayers.push('Nguyên cục (' + natalRow.loc + ')');
-        if ((dhHoaByBr[br] || []).some(h => h.tag === 'Hóa Lộc')) locLayers.push('Đại Hạn (' + dhRow.loc + ')');
+        if (!isDongHan && (dhHoaByBr[br] || []).some(h => h.tag === 'Hóa Lộc')) locLayers.push('Đại Hạn (' + dhRow.loc + ')');
         if ((lnHoaByBr[br] || []).some(h => h.tag === 'Hóa Lộc')) locLayers.push('Lưu Niên (' + lnRow.loc + ')');
 
         const palName = PALACE_NAMES_CW[(br - menhIdx + 12) % 12];
@@ -5002,7 +5048,7 @@ const SVG_UI = {
       }
 
       return {
-        cucObj, isClockwise, menhIdx, decades, activeDecade,
+        cucObj, isClockwise, menhIdx, decades, activeDecade, isDongHan,
         targetYear, age, lnStemIdx, lnBranchIdx, lnCanChi: LAB_STEMS[lnStemIdx] + ' ' + LAB_BRANCHES[lnBranchIdx], lnPalName,
         tieuHanBr, tieuHanPalName,
         tuHoaSchoolObj, natalRow, dhRow, lnRow,
@@ -5310,7 +5356,7 @@ const SVG_UI = {
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div class="rounded-[15px] p-3.5 bg-[#8C2D3D]/8 border border-[#8C2D3D]/20 space-y-1">
-                <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#8C2D3D] dark:text-[#E07A8E]">Đại Hạn hiện hành (${tm.activeDecade.startAge}–${tm.activeDecade.endAge} tuổi)</p>
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#8C2D3D] dark:text-[#E07A8E]">${tm.isDongHan ? `Đồng Hạn (trước ĐH 1 · tham chiếu ${tm.activeDecade.startAge}–${tm.activeDecade.endAge}t)` : `Đại Hạn hiện hành (${tm.activeDecade.startAge}–${tm.activeDecade.endAge} tuổi)`}</p>
                 <p class="text-[15px] font-bold">Cung ${esc(tm.activeDecade.palName)} · ${esc(tm.activeDecade.canChi)}</p>
                 <p class="text-[12px] text-[#4A433E] dark:text-[#D1C9C3]"><strong>ĐH Tứ Hóa:</strong> Lộc ${esc(tm.dhRow.loc)} · Quyền ${esc(tm.dhRow.quyen)} · Khoa ${esc(tm.dhRow.khoa)} · Kỵ ${esc(tm.dhRow.ky)}</p>
               </div>
@@ -5347,7 +5393,7 @@ const SVG_UI = {
               <p class="text-[12px] font-bold uppercase tracking-wider text-[#8C2D3D] dark:text-[#E07A8E]">Lộ trình 10 Đại Hạn (Ngũ Hổ Độn Can cung · ${tm.isClockwise ? 'Thuận' : 'Nghịch'})</p>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 ${tm.decades.map(d => {
-                  const isAct = d.k === tm.activeDecade.k;
+                  const isAct = !tm.isDongHan && d.k === tm.activeDecade.k;
                   return `
                     <div class="rounded-[12px] p-2.5 border text-[11.5px] ${isAct ? 'bg-[#8C2D3D]/12 border-[#8C2D3D]/40 ring-1 ring-[#8C2D3D]/30' : 'bg-[#FAF7F2] dark:bg-white/[0.04] border-black/[0.06] dark:border-white/[0.08]'}">
                       <p class="font-bold ${isAct ? 'text-[#8C2D3D] dark:text-[#E07A8E]' : ''}">${d.startAge}–${d.endAge} tuổi</p>
@@ -5397,7 +5443,7 @@ const SVG_UI = {
           <div class="ios-card rounded-[20px] p-4 sm:p-5 space-y-4">
             <div>
               <span class="text-[10.5px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Phòng đối chiếu Song Mệnh · Giai đoạn 4</span>
-              <h3 class="font-display text-[17px] font-bold mt-0.5">So sánh 2 Lá số (Ngũ Hành · Cung Mệnh · Phi hóa Tứ Hóa chéo)</h3>
+              <h3 class="font-display text-[17px] font-bold mt-0.5">So sánh 2 Lá số (Ngũ Hành · Cung Mệnh · Tứ Hóa Năm Sinh chéo)</h3>
               <p class="text-[12px] text-muted">Chọn 2 hồ sơ từ danh sách Lá số cá nhân đã lưu để đối chiếu độ tương hợp và giao thoa Hóa Lộc / Hóa Kỵ.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -6793,7 +6839,7 @@ const SVG_UI = {
       { key: 'practice', label: 'Cách cục, Vận hạn & Lab', kinds: ['formation', 'timing', 'tab', 'lab'] },
       { key: 'applied', label: 'Ứng dụng F·G·H', kinds: ['applied', 'applied_meta'] },
       { key: 'glossary', label: 'Từ điển A–Z', kinds: ['glossary'] },
-      { key: 'schools', label: '3 Học phái', kinds: ['school'] },
+      { key: 'schools', label: '4 Học phái', kinds: ['school'] },
       { key: 'starter', label: 'Nhập môn & 3 Vòng', kinds: ['starter', 'ring'] },
       { key: 'pdf', label: '49 Tập PDF', kinds: ['pdf'] },
     ];
@@ -6819,7 +6865,7 @@ const SVG_UI = {
       const q = stripDiacritics(rawQuery.trim());
       if (!q) {
         renderSearchFilterPills(null);
-        container.innerHTML = `<p class="text-xs text-[#6E6661] dark:text-[#A49B96] text-muted text-center py-8">Nhập từ khóa (có dấu hoặc không dấu) để tìm xuyên suốt 8 Mảng, 14 Chính tinh, Phụ tinh, 10 Can, 12 Cung, 22 Cách cục, 25 Ứng dụng F·G·H và 49 Tập PDF.</p>`;
+        container.innerHTML = `<p class="text-xs text-[#6E6661] dark:text-[#A49B96] text-muted text-center py-8">Nhập từ khóa (có dấu hoặc không dấu) để tìm xuyên suốt 8 Mảng, 14 Chính tinh, Phụ tinh, 10 Can, 12 Cung, 32 Cách cục, 25 Ứng dụng F·G·H và 49 Tập PDF.</p>`;
         return;
       }
 
@@ -8256,8 +8302,8 @@ const SVG_UI = {
             return;
           }
           const [yy, mm, dd] = raw.split('-').map(n => parseInt(n, 10));
-          if (yy < 1900 || yy > 2099) {
-            showToast('Bộ đổi lịch hỗ trợ năm Dương lịch từ 1900 đến 2099');
+          if (yy < 1900 || yy > 2100) {
+            showToast('Bộ đổi lịch hỗ trợ năm Dương lịch từ 1900 đến 2100');
             return;
           }
           const lun = convertSolar2Lunar(dd, mm, yy, 7);
@@ -8268,7 +8314,8 @@ const SVG_UI = {
           state.labDay = lun.day;
           const targetY = Number(state.labTargetYear) || 2026;
           state.labAge = Math.min(99, Math.max(1, targetY - lun.year + 1));
-          state.labSolarLunarInfo = `Dương lịch ${String(dd).padStart(2,'0')}/${String(mm).padStart(2,'0')}/${yy} → Âm lịch: Ngày ${lun.day} Tháng ${lun.month}${lun.leap ? ' (nhuận)' : ''} năm ${LAB_STEMS[lun.stemIdx]} ${LAB_BRANCHES[lun.branchIdx]} (${lun.year}) · Tuổi mụ năm ${targetY}: ${state.labAge} tuổi.`;
+          const leapHint = lun.leap ? ' · Lưu ý tháng nhuận: đang gộp về tháng chính (nếu theo phái chia nửa tháng sau ngày 15, hãy tăng +1 tháng).' : '';
+          state.labSolarLunarInfo = `Dương lịch ${String(dd).padStart(2,'0')}/${String(mm).padStart(2,'0')}/${yy} → Âm lịch: Ngày ${lun.day} Tháng ${lun.month}${lun.leap ? ' (nhuận)' : ''} năm ${LAB_STEMS[lun.stemIdx]} ${LAB_BRANCHES[lun.branchIdx]} (${lun.year}) · Tuổi mụ năm ${targetY}: ${state.labAge} tuổi.${leapHint}`;
           renderLabView();
           showToast('Đã quy đổi Dương → Âm lịch và điền lá số');
           return;

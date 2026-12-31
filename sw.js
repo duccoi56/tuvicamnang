@@ -1,5 +1,5 @@
 // Service Worker — Tự động xóa cache cũ & hỗ trợ Offline-First (bao gồm CDN giao diện)
-const APP_VERSION = '2026.12.28.9';
+const APP_VERSION = '2026.12.28.11';
 const CACHE_NAME = 'tu-vi-cam-nang-' + APP_VERSION;
 const CDN_CACHE_NAME = 'tu-vi-cam-nang-cdn-v1';
 const CORE_ASSETS = [
@@ -90,17 +90,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-While-Revalidate cho data.js, ảnh 2K, icon & tài nguyên tĩnh nội bộ
+  // Stale-While-Revalidate cho data.js, ảnh 2K, icon & tài nguyên tĩnh nội bộ (chuẩn hóa khóa cache bỏ query ?v=)
+  const cleanUrl = new URL(url.pathname, self.location.origin).toString();
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const networkFetch = fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
-      return cached || networkFetch;
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(cleanUrl, { ignoreSearch: true }).then((cached) => {
+        const networkFetch = fetch(req).then((res) => {
+          if (res && res.ok) {
+            cache.put(cleanUrl, res.clone()).catch(() => {});
+          }
+          return res;
+        }).catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
+        return cached || networkFetch;
+      })
+    )
   );
 });

@@ -1,3 +1,24 @@
+=== PHÁT HÀNH v2026.12.28.11 (Kiểm toán học thuật & Logic đợt 2 — Vá sạch P1/P2/P3) ===
+1. [P1] Sửa lỗi Lập Thái Cực tại Chuyên đề Ứng dụng #22 (Phụ Mẫu): Tài Bạch Đại Hạn là Tật Ách của Phụ Mẫu Đại Hạn; Thiên Di Đại Hạn là Tật Ách của Huynh Đệ Đại Hạn (cung Mẹ theo Bắc Phái).
+2. [P1] Sửa mô tả Hình Kỵ Giáp Ấn (#18): Thiên Tướng hãm địa tại Mão/Dậu (không phải Tỵ/Hợi Đắc địa) và bổ sung thế kinh điển Cự Môn Hóa Kỵ + Thiên Lương kẹp Thiên Tướng.
+3. [P1] Sửa nhầm thuật ngữ "Nhị Khúc" tại Tiểu tinh Thiên Khốc – Thiên Hư thành "Khốc Hư Tý Ngọ" và chuẩn hóa trích dẫn Nhị Khúc (Vũ Khúc + Văn Khúc) tại Văn Xương – Văn Khúc.
+4. [P1] Đồng bộ độ sáng Hỏa Tinh tại Dậu trong auxStars (#6) với Ma trận độ sáng (Toàn Thư xếp Hãm, ghi chú rõ dị bản Nam Phái).
+5. [P1] Sửa diễn đạt Chuyên đề Ứng dụng #14: "Cự Môn Hóa Kỵ (can Đinh) hội Tham Lang (hoặc Tham Lang Hóa Kỵ can Quý)" tránh nhầm Can Đinh hóa Kỵ Tham Lang.
+6. [P2] Xử lý trọn vẹn Đồng Hạn (age < cucNum) trong computeDynamicTiming và giao diện Bàn đồ 12 cung / In PDF / Phòng Lab: không cộng nhầm Tứ Hóa Đại Hạn 1 vào cảnh báo Song Kỵ/Tam Kỵ và không gắn nhãn ĐH khi đương số đang ở Đồng Hạn.
+7. [P2] Nâng cấp detectChartFormations: bổ sung nhận diện Phủ Tướng Triều Viên và thêm bộ lọc sát/kỵ đồng cung phá cách cho Cực Hướng Ly Minh, Nhật Chiếu Lôi Môn, Nguyệt Lãng Thiên Môn.
+8. [P2] Đồng bộ các nhãn số lượng cũ còn sót: "4 Học phái" & "32 Cách cục" (Tìm kiếm toàn app), "26 câu trắc nghiệm" (practiceLab.intro), làm rõ chiều mượn sao Cự–Nhật tại Mệnh VCD Dần/Thân.
+9. [P3] Thống nhất chính tả "Bác Sỹ", sắp xếp sẵn 100 thuật ngữ Từ điển A–Z tiếng Việt ngay trong data.js và đồng bộ phiên bản v2026.12.28.11 trên toàn bộ hệ thống.
+
+=== PHÁT HÀNH v2026.12.28.10 (Kiểm toán học thuật chuyên sâu & Vá toàn diện P1/P2/P3) ===
+1. [P1] Hiệu đính toán học 4/12 Thế đứng Tử Vi (Tý, Ngọ, Thân, Tuất) bị tráo cặp sao Tam hợp trong data.js.
+2. [P1] Chuẩn hóa Ngũ hành chính (primaryElement) của Cự Môn & Phá Quân về hành Thủy (khắc phục con dấu triện & bộ lọc hiển thị nhầm hành Kim).
+3. [P1] Sửa cách an sao Thiên Hình về "An theo tháng sinh Âm lịch" và đồng bộ lưu ý Phong Lưu Thái Trượng (Tham Lang + Đà La tại Dần).
+4. [P1] Hiệu đính chiều xếp 12 Cung chức năng trong Từ điển (#9) về thuận chiều kim đồng hồ khớp hoàn toàn với Bàn đồ 12 cung.
+5. [P1] Đồng bộ Mã Đầu Đới Kiếm trong bộ nhận diện cách cục tự động về phân loại biến/hung cách (bỏ Tử Vi Ngọ), đồng thời mở rộng nhận diện thêm 7 nhánh cách cục kinh điển (Tử Phủ Triều Viên, Thạch Trung Ẩn Ngọc, Nhật Nguyệt Phản Bối, Linh Xương Đà Vũ, Hỏa Linh Giáp Mệnh, Thất Sát Tứ Sát, Cự Phùng Tứ Sát).
+6. [P2] Bổ sung đầy đủ trường giải thích (note) cho 10 mục cuối của bảng đối chiếu dị bản độ sáng (brightnessDisputes) và hiệu đính mục Thất Sát tại Thìn.
+7. [P2] Đồng bộ toàn bộ nhãn số lượng còn sót (32 Cách cục, 4 Học phái, 7 ca mẫu thực chiến, ~16,7% Mệnh VCD, đúng 12 sao Vòng Bác Sỹ, chữ cái phân loại & sắp xếp A–Z tiếng Việt cho trọn bộ 100 thuật ngữ).
+8. [P3] Bổ sung nhận diện Đồng Hạn (tuổi nhỏ hơn Cục số), ghi chú quy tắc tháng nhuận khi đổi Dương → Âm lịch (1900–2100), chuẩn hóa thuật ngữ "Tứ Hóa Năm Sinh chéo" ở Song Mệnh, chống trùng khóa cache trong sw.js và tách icon any/maskable trong manifest.webmanifest.
+
 === PHÁT HÀNH v2026.12.28.9 (Bản vá QA toàn diện cho Gói A + B + C) ===
 1. [P1] Sửa ưu tiên phím Escape khi mở Popover Aa trong khung đọc: Bấm Escape giờ đóng Popover Aa trước thay vì đóng nhầm bài viết hoặc thoát Focus Mode.
 2. [P2] Đồng bộ khôi phục dữ liệu sao lưu JSON cho % cuộn đọc (scrollPct) và chế độ hiển thị lớp sao Cơ bản/Chuyên sâu (chartStarDensity).
